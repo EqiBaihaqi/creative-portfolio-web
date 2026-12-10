@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #151426;
+  --foreground: #f6f4ff;
+  --card: #1f1d36;
+  --primary: #f472b6;
+  --muted-foreground: #b4b0cc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(251, 146, 60, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(139, 92, 246, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 80% 55%, rgba(45, 212, 191, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 20% 85%, rgba(244, 114, 182, 0.22), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
