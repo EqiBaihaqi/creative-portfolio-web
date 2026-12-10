@@ -62,14 +62,42 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
               isPortrait ? "max-w-3xl" : "max-w-4xl"
             }`}
           >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close video modal"
-              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#f2efe9]/15 bg-[#121210]/75 text-[#f2efe9]/80 transition-colors hover:border-[#d6c7b2]/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6c7b2] sm:right-4 sm:top-4 sm:h-9 sm:w-9"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
+            {/* Top bar: Platform badge + prominent Watch/View button + Close */}
+            <div className="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <PlatformBadge
+                  platform={video.platform}
+                  isShortForm={video.parsed?.isShortForm}
+                  mediaKind={video.mediaKind}
+                />
+                {video.brandOrArtist ? (
+                  <span className="hidden truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 sm:inline-block">
+                    {video.brandOrArtist}
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#d6c7b2] px-3.5 py-1.5 text-xs font-semibold text-[#121210] shadow-sm transition-transform hover:scale-[1.03] active:scale-[0.98] sm:px-4"
+                >
+                  <span>{video.watchLabel}</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close video modal"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f2efe9]/15 bg-[#121210]/75 text-[#f2efe9]/80 transition-colors hover:border-[#d6c7b2]/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6c7b2]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
 
             <div
               className={
@@ -82,18 +110,11 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
 
               <div className="flex flex-col justify-between gap-4 pr-2">
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <PlatformBadge
-                      platform={video.platform}
-                      isShortForm={video.parsed?.isShortForm}
-                      mediaKind={video.mediaKind}
-                    />
-                    {video.brandOrArtist ? (
-                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300">
-                        {video.brandOrArtist}
-                      </span>
-                    ) : null}
-                  </div>
+                  {video.brandOrArtist ? (
+                    <span className="inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 sm:hidden">
+                      {video.brandOrArtist}
+                    </span>
+                  ) : null}
 
                   <h2
                     id="video-modal-title"
@@ -118,7 +139,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="border-t border-white/10 pt-3">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                     {video.orientation === "portrait"
                       ? "Vertical 9:16"
@@ -128,15 +149,6 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
                           ? "Square 1:1"
                           : "Widescreen 16:9"}
                   </span>
-                  <a
-                    href={video.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#d6c7b2]/30 bg-[#121210]/60 px-4 py-2 text-xs font-medium text-[#f2efe9] transition-colors hover:border-[#d6c7b2] hover:bg-[#d6c7b2] hover:text-[#121210]"
-                  >
-                    <span>{video.watchLabel}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
                 </div>
               </div>
             </div>
