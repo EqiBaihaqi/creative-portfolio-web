@@ -39,6 +39,13 @@ const FILTER_OPTIONS: { value: PlatformFilter; label: string }[] = [
   { value: "youtube", label: "YouTube" },
 ];
 
+const ORIENTATION_ORDER: Record<ResolvedVideoItem["orientation"], number> = {
+  portrait: 0,
+  "portrait-4-5": 1,
+  square: 2,
+  landscape: 3,
+};
+
 export function VideoGallery({
   videos,
   eyebrow,
@@ -55,7 +62,13 @@ export function VideoGallery({
   );
 
   const resolvedVideos = useMemo(
-    () => videos.map((video) => resolveVideoItem(video)),
+    () =>
+      videos
+        .map((video) => resolveVideoItem(video))
+        .sort(
+          (a, b) =>
+            ORIENTATION_ORDER[a.orientation] - ORIENTATION_ORDER[b.orientation]
+        ),
     [videos]
   );
 
